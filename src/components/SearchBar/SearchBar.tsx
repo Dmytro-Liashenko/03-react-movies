@@ -8,21 +8,16 @@ interface SearchBarProps {
 
 
 export default function SearchBar({onSubmit}: SearchBarProps) {
-    console.log("lalal");
-    
-    const [input, setInput]= useState<string>("")
 
-    const handleSubmit = (event: React.FormEvent<HTMLFormElement>) =>{
-        event.preventDefault();
-        if (!input.trim()){   
-                toast('Please enter your search query.');                       
-            return;
+    function handelSearch(formData: FormData) {
+        const query = String(formData.get("query") || "").trim()
+        if (query === ""){
+            toast('Please enter your search query.');
+            return
         }
-        onSubmit(input.trim());
-        setInput("")
+        onSubmit(query)
     }
-
-
+    
 
     return (
     <header className={styles.header}>
@@ -36,15 +31,14 @@ export default function SearchBar({onSubmit}: SearchBarProps) {
         >
             Powered by TMDB
         </a>
-        <form className={styles.form} onSubmit={handleSubmit}>
+        <form className={styles.form} action={handelSearch}>
             <input
             className={styles.input}
             type="text"
             name="query"
             autoComplete="off"
             placeholder="Search movies..."
-            autoFocus
-            value={input}  onChange={e => setInput(e.target.value)}          
+            autoFocus        
             />
             <button className={styles.button} type="submit">
                 Search

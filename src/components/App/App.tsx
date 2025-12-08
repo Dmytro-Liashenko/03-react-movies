@@ -1,6 +1,6 @@
 import css from "./App.module.css";
 
-import type Movie from "../../types/movie";
+import type {Movie} from "../../types/movie";
 
 import { useState } from "react";
 import SearchBar from "../SearchBar/SearchBar";
@@ -17,7 +17,7 @@ function App() {
   const [error, setError] = useState<boolean>(false);
   const [selectedMovie, setSelectedMovie] = useState<Movie | null>(null);
 
-  const handelSearch = async (query: string) => {
+  const handleSearch  = async (query: string) => {
     setMovies([]);
     setError(false);
     setLoading(true);
@@ -38,7 +38,7 @@ function App() {
 
   return (
     <div className={css.app}>
-      <SearchBar onSubmit={handelSearch} />
+      <SearchBar onSubmit={handleSearch } />
       <Toaster position="top-center" />
       {loading && <Loader/>}
       {error && <ErrorMessage/>}
